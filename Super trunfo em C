@@ -1,0 +1,142 @@
+#include <stdio.h>
+#include <string.h>
+
+// Estrutura para representar uma carta
+struct Carta {
+    char nome[30];
+    int forca;
+    int velocidade;
+    int defesa;
+};
+
+// Função para exibir os atributos de uma carta
+void mostrarCarta(struct Carta c) {
+    printf("\n--- %s ---\n", c.nome);
+    printf("Força: %d\n", c.forca);
+    printf("Velocidade: %d\n", c.velocidade);
+    printf("Defesa: %d\n", c.defesa);
+}
+
+int main() {
+    struct Carta carta1 = {"Dragão Flamejante", 85, 70, 60};
+    struct Carta carta2 = {"Tigre de Aço", 80, 90, 55};
+
+    int opcao;
+
+    printf("===== SUPER TRUNFO =====\n");
+    printf("Carta 1:");
+    mostrarCarta(carta1);
+
+    printf("\nCarta 2:");
+    mostrarCarta(carta2);
+
+    printf("\nEscolha uma forma de comparação:\n");
+    printf("1 - Comparar por um único atributo\n");
+    printf("2 - Comparar por múltiplos atributos\n");
+    printf("3 - Comparar por dois atributos (ternário)\n");
+    printf("Escolha: ");
+    scanf("%d", &opcao);
+
+    switch (opcao) {
+
+        // === DESAFIO 1 ===
+        case 1: {
+            int atributo;
+            printf("\nEscolha o atributo:\n");
+            printf("1 - Força\n");
+            printf("2 - Velocidade\n");
+            printf("3 - Defesa\n");
+            printf("Escolha: ");
+            scanf("%d", &atributo);
+
+            if (atributo == 1) {
+                if (carta1.forca > carta2.forca)
+                    printf("\nCarta 1 venceu pela força!\n");
+                else if (carta1.forca < carta2.forca)
+                    printf("\nCarta 2 venceu pela força!\n");
+                else
+                    printf("\nEmpate na força!\n");
+            } else if (atributo == 2) {
+                if (carta1.velocidade > carta2.velocidade)
+                    printf("\nCarta 1 venceu pela velocidade!\n");
+                else if (carta1.velocidade < carta2.velocidade)
+                    printf("\nCarta 2 venceu pela velocidade!\n");
+                else
+                    printf("\nEmpate na velocidade!\n");
+            } else if (atributo == 3) {
+                if (carta1.defesa > carta2.defesa)
+                    printf("\nCarta 1 venceu pela defesa!\n");
+                else if (carta1.defesa < carta2.defesa)
+                    printf("\nCarta 2 venceu pela defesa!\n");
+                else
+                    printf("\nEmpate na defesa!\n");
+            } else {
+                printf("\nAtributo inválido!\n");
+            }
+            break;
+        }
+
+        // === DESAFIO 2 ===
+        case 2: {
+            int forcaMaior = (carta1.forca > carta2.forca);
+            int velMaior   = (carta1.velocidade > carta2.velocidade);
+            int defMaior   = (carta1.defesa > carta2.defesa);
+
+            int pontos1 = forcaMaior + velMaior + defMaior;
+            int pontos2 = (3 - pontos1); // simples forma de inversão
+
+            printf("\nResultado:\n");
+            printf("Carta 1 venceu em %d atributos.\n", pontos1);
+            printf("Carta 2 venceu em %d atributos.\n", pontos2);
+
+            if (pontos1 > pontos2)
+                printf("\nCarta 1 é a vencedora geral!\n");
+            else if (pontos1 < pontos2)
+                printf("\nCarta 2 é a vencedora geral!\n");
+            else
+                printf("\nEmpate técnico!\n");
+            break;
+        }
+
+        // === DESAFIO 3 ===
+        case 3: {
+            int escolha;
+            printf("\nComparação por dois atributos:\n");
+            printf("1 - Força e Velocidade\n");
+            printf("2 - Velocidade e Defesa\n");
+            printf("Escolha: ");
+            scanf("%d", &escolha);
+
+            if (escolha == 1) {
+                int pontos1 = (carta1.forca > carta2.forca) + (carta1.velocidade > carta2.velocidade);
+                int pontos2 = (carta1.forca < carta2.forca) + (carta1.velocidade < carta2.velocidade);
+
+                printf("\nResultado: %s\n",
+                       (pontos1 > pontos2) ? "Carta 1 venceu!" :
+                       (pontos2 > pontos1) ? "Carta 2 venceu!" :
+                       "Empate!");
+            } 
+            else if (escolha == 2) {
+                int total1 = carta1.velocidade + carta1.defesa;
+                int total2 = carta2.velocidade + carta2.defesa;
+
+                printf("\nTotal Carta 1: %d | Total Carta 2: %d\n", total1, total2);
+                printf("Resultado: %s\n",
+                       (total1 > total2) ? "Carta 1 venceu!" :
+                       (total1 < total2) ? "Carta 2 venceu!" :
+                       "Empate!");
+            } 
+            else {
+                printf("\nOpção inválida!\n");
+            }
+            break;
+        }
+
+        default:
+            printf("\nOpção inválida!\n");
+            break;
+    }
+
+    printf("\n=== Fim do jogo ===\n");
+    return 0;
+}
